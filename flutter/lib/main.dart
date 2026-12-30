@@ -182,9 +182,9 @@ Future<void> applyKidsHomeRemoteDefaults() async {
   try {
     if (bind.mainGetOptionSync(key: 'custom-rendezvous-server').trim().isEmpty) {
       await bind.mainSetOption(
-          key: 'custom-rendezvous-server', value: 'magixnvrsk.duckdns.org');
+          key: 'custom-rendezvous-server', value: 'nexserv.ru');
       await bind.mainSetOption(
-          key: 'relay-server', value: 'magixnvrsk.duckdns.org');
+          key: 'relay-server', value: 'nexserv.ru');
       await bind.mainSetOption(
           key: 'key', value: 'BBv6i1TIk1UfMBJb9745cOJXQmUuSj8CLkgWjoKPnm8=');
     }
