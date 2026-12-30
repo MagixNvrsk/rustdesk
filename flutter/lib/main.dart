@@ -178,8 +178,24 @@ void runMainApp(bool startService) async {
   });
 }
 
+Future<void> applyKidsHomeRemoteDefaults() async {
+  try {
+    if (bind.mainGetOptionSync(key: 'custom-rendezvous-server').trim().isEmpty) {
+      await bind.mainSetOption(
+          key: 'custom-rendezvous-server', value: 'magixnvrsk.duckdns.org');
+      await bind.mainSetOption(
+          key: 'relay-server', value: 'magixnvrsk.duckdns.org');
+      await bind.mainSetOption(
+          key: 'key', value: 'BBv6i1TIk1UfMBJb9745cOJXQmUuSj8CLkgWjoKPnm8=');
+    }
+  } catch (e) {
+    debugPrint('KidsHome Remote default server setup failed: $e');
+  }
+}
+
 void runMobileApp() async {
   await initEnv(kAppTypeMain);
+  await applyKidsHomeRemoteDefaults();
   checkUpdate();
   if (isAndroid) androidChannelInit();
   if (isAndroid) platformFFI.syncAndroidServiceAppDirConfigPath();
